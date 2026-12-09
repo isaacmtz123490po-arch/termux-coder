@@ -22,6 +22,7 @@ La instalación muestra etapas con marcas de verificación y una barra de progre
 
 ```sh
 cd ~/termux-coder
+git pull
 bash install.sh
 ```
 
