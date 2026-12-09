@@ -163,6 +163,7 @@ def main():
             typed("[ ACCESS GRANTED ]", BOLD + BRED)
             typed("TERMUX CODER :: by Isaac MTZ", RED, .01)
             time.sleep(.3)
+            out(RESET + SHOW)
         else:
             print("TERMUX CODER :: by Isaac MTZ")
         return run_installer(args.reset_model)
