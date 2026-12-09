@@ -14,13 +14,21 @@ cd termux-coder
 python isaac_installer.py
 ```
 
-La animación de ISAAC MTZ es solo una intro visual. Después se ejecuta `install.sh`, que actualiza los paquetes, instala `llama-cpp` y `curl`, y descarga el modelo con el progreso real. No muestra barras inventadas por cada paquete. Si la pantalla no es una terminal interactiva, omite la animación y ejecuta directamente el instalador.
+La animación de ISAAC MTZ es solo una intro visual. Después se ejecuta `install.sh`, que actualiza paquetes conservando la configuración, instala `llama-cpp` y `curl`, comprueba que haya al menos 2 GiB libres, y descarga o reanuda el modelo con el progreso real.
 
-Al terminar, abre una sesión nueva de Termux y ejecuta:
+Al terminar, abre una sesión nueva y ejecuta:
 
 ```bash
 coder
 ```
+
+El lanzador omite el antiguo argumento `-cnv`, que tu llama-cli rechazó. Detecta si el prompt de sistema se llama `-sys` o `--system-prompt` en la ayuda de la versión instalada, y usa un número moderado de hilos. Puedes modificarlo así:
+
+```bash
+CODER_THREADS=2 coder
+```
+
+El prompt sigue restringido a programación. En `install.sh` hay un prompt alternativo comentado para chat libre, pero no está activado.
 
 ## Actualizar si ya clonaste el proyecto
 
@@ -51,14 +59,14 @@ Selecciona **Main repository**. Después sincroniza por APT y reinstala las herr
 
 ```bash
 apt update
-apt full-upgrade
+apt full-upgrade -y -o Dpkg::Options::="--force-confold"
 apt install --reinstall curl git python -y
 ```
 
-Si te pide confirmar, acepta la actualización. Luego vuelve a la carpeta del proyecto y ejecuta el instalador. `git pull` solo sirve si `git` ya puede arrancar.
+Si `git` no puede arrancar, no podrás usar `git pull` hasta reparar el paquete.
 
 ## Archivos
 
 - `isaac_installer.py`: animación de inicio y control del reinicio opcional del modelo.
-- `install.sh`: actualización real de Termux, instalación del motor y descarga del modelo.
+- `install.sh`: actualización de Termux, comprobación de espacio, instalación del motor, descarga reanudable del modelo y creación del comando `coder`.
 - El modelo no va incluido en GitHub; se descarga directamente en Termux.
