@@ -16,7 +16,7 @@ bash install.sh
 
 3. Abre una sesión nueva y escribe `coder`.
 
-La instalación muestra etapas con marcas de verificación y una barra de progreso durante la descarga. Al ejecutar `coder`, aparece un breve indicador animado en color antes de abrir el chat. La primera instalación usa Internet y descarga el modelo de Hugging Face (~1 GB); después, la inferencia funciona localmente sin conexión. Mantén Termux abierto y en primer plano; Android puede cerrar procesos si se queda sin memoria. Si el teléfono se queda sin memoria, esta versión no será adecuada para ese dispositivo.
+El instalador actualiza y sincroniza los paquetes de Termux antes de instalar `llama-cpp` y `curl`; esto evita errores por bibliotecas antiguas. Si una instalación anterior se detuvo al descargar, vuelve a ejecutar `bash install.sh`. La instalación muestra etapas con marcas de verificación y una barra de progreso durante la descarga. Al ejecutar `coder`, aparece un breve indicador animado en color antes de abrir el chat. La primera instalación usa Internet y descarga el modelo de Hugging Face (~1 GB); después, la inferencia funciona localmente sin conexión. Mantén Termux abierto y en primer plano; Android puede cerrar procesos si se queda sin memoria. Si el teléfono se queda sin memoria, esta versión no será adecuada para ese dispositivo.
 
 ## Reinstalar/actualizar
 

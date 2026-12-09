@@ -16,9 +16,10 @@ ok() { printf "${C_GREEN}✓ %s${C_RESET}\n" "$1"; }
 printf "${C_CYAN}\n╔══════════════════════════════════════╗\n║     TERMUX CODER · INSTALADOR        ║\n╚══════════════════════════════════════╝${C_RESET}\n"
 printf 'Asistente local de programación; el modelo ocupa aproximadamente 1 GB.\n'
 
-step 'Actualizando paquetes de Termux'
+step 'Actualizando todos los paquetes de Termux'
 pkg update -y
-ok 'Paquetes actualizados'
+pkg upgrade -y
+ok 'Paquetes y bibliotecas sincronizados'
 
 step 'Instalando llama.cpp y curl'
 pkg install -y llama-cpp curl
