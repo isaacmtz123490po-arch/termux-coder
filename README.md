@@ -28,7 +28,7 @@ El lanzador omite el antiguo argumento `-cnv`, que tu llama-cli rechazó. Detect
 CODER_THREADS=2 coder
 ```
 
-El prompt sigue restringido a programación. En `install.sh` hay un prompt alternativo comentado para chat libre, pero no está activado.
+El prompt no limita las consultas a programación y pide crear el código que el usuario solicite; para juegos, debe entregar código completo listo para copiar y ejecutar, no solo ideas. El modelo es compacto (~1 GB), por lo que la calidad y el seguimiento de instrucciones complejas pueden variar; no realiza acciones externas por sí solo.
 
 ## Actualizar si ya clonaste el proyecto
 

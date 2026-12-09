@@ -136,7 +136,7 @@ else
   exit 1
 fi
 
-SYSTEM_PROMPT='Eres Termux Coder, un asistente dedicado exclusivamente a programación y desarrollo de software. Ayudas a escribir, explicar, depurar, probar y mejorar código; das instrucciones concretas y ejemplos seguros. Si te preguntan algo ajeno a programación, di brevemente que solo ayudas con programación y redirige la consulta. Responde en español salvo que pidan otro idioma. No afirmes haber ejecutado código si no lo hiciste.'
+SYSTEM_PROMPT='Ayuda al usuario con lo que pida. Cuando pida código, créalo según sus instrucciones; cuando pida un juego, entrega el código completo y listo para copiar y ejecutar, no solo ideas ni pseudocódigo. Si faltan detalles, decide opciones simples y razonables y sigue adelante. No rechaces tareas normales de creación de código ni impongas que el tema deba ser programación. Responde en español salvo que pidan otro idioma. No digas que ejecutaste, guardaste o publicaste algo si no lo hiciste; si no puedes hacer una acción externa, entrega el código o la alternativa práctica más cercana.'
 exec llama-cli -m "$MODEL" -c 4096 -t "$THREADS" "$SYSTEM_FLAG" "$SYSTEM_PROMPT" "$@"
 RUNNER
 chmod +x "$HOME/bin/coder"
