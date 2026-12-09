@@ -22,7 +22,7 @@ pkg upgrade -y
 ok 'Paquetes y bibliotecas sincronizados'
 
 step 'Instalando llama.cpp y curl'
-pkg install -y llama-cpp curl
+pkg install -y python llama-cpp curl
 ok 'Motor y descargador instalados'
 
 mkdir -p "$MODEL_DIR" "$HOME/bin"

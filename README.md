@@ -1,34 +1,64 @@
 # Termux Coder
 
-Asistente local enfocado en programación para Termux, con llama.cpp y Qwen2.5-Coder-1.5B-Instruct en GGUF Q4_K_M. El modelo se descarga al teléfono (~1 GB); no se envían tus prompts a un servicio remoto. El modelo es pequeño para funcionar en Android: la velocidad y calidad dependen de la RAM y el procesador.
+Asistente local de programación para Termux con llama.cpp y Qwen2.5-Coder-1.5B-Instruct en GGUF Q4_K_M. El modelo ocupa alrededor de 1 GB y, una vez descargado, responde localmente.
 
-## Instalar
+## Instalación nueva con animación
 
-1. Instala Termux desde F-Droid o los lanzamientos oficiales de GitHub; evita mezclar Termux y complementos de distintas fuentes.
-2. En Termux, clona el repositorio y ejecuta:
+Instala Termux desde F-Droid o desde los lanzamientos oficiales de GitHub. Evita mezclar instalaciones de distintas fuentes.
 
-```sh
-pkg install git -y
+```bash
+pkg update -y
+pkg install python git -y
 git clone https://github.com/isaacmtz123490po-arch/termux-coder.git
 cd termux-coder
-bash install.sh
+python isaac_installer.py
 ```
 
-3. Abre una sesión nueva y escribe `coder`.
+La animación de ISAAC MTZ es solo una intro visual. Después se ejecuta `install.sh`, que actualiza los paquetes, instala `llama-cpp` y `curl`, y descarga el modelo con el progreso real. No muestra barras inventadas por cada paquete. Si la pantalla no es una terminal interactiva, omite la animación y ejecuta directamente el instalador.
 
-El instalador actualiza y sincroniza los paquetes de Termux antes de instalar `llama-cpp` y `curl`; esto evita errores por bibliotecas antiguas. Si una instalación anterior se detuvo al descargar, vuelve a ejecutar `bash install.sh`. La instalación muestra etapas con marcas de verificación y una barra de progreso durante la descarga. Al ejecutar `coder`, aparece un breve indicador animado en color antes de abrir el chat. La primera instalación usa Internet y descarga el modelo de Hugging Face (~1 GB); después, la inferencia funciona localmente sin conexión. Mantén Termux abierto y en primer plano; Android puede cerrar procesos si se queda sin memoria. Si el teléfono se queda sin memoria, esta versión no será adecuada para ese dispositivo.
+Al terminar, abre una sesión nueva de Termux y ejecuta:
 
-## Reinstalar/actualizar
+```bash
+coder
+```
 
-```sh
+## Actualizar si ya clonaste el proyecto
+
+```bash
 cd ~/termux-coder
 git pull
-bash install.sh
+python isaac_installer.py
 ```
 
-## Contenido
+## Volver a empezar la descarga del modelo
 
-- `install.sh`: instala llama.cpp, obtiene el modelo y crea el comando `coder`.
-- El modelo no se incluye en Git: se descarga en el teléfono durante la instalación.
+Esto borra solo el modelo GGUF y la descarga parcial (~1 GB) y vuelve a descargarlo. No borra tus otros archivos:
 
-Modelo: [Qwen2.5-Coder-1.5B-Instruct-GGUF](https://huggingface.co/bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF). Motor: [llama.cpp](https://github.com/ggml-org/llama.cpp).
+```bash
+cd ~/termux-coder
+python isaac_installer.py --reset-model
+```
+
+## Si `curl` o `git` no arrancan por bibliotecas incompatibles
+
+Primero selecciona un mirror en Termux:
+
+```bash
+termux-change-repo
+```
+
+Selecciona **Main repository**. Después sincroniza por APT y reinstala las herramientas que fallan:
+
+```bash
+apt update
+apt full-upgrade
+apt install --reinstall curl git python -y
+```
+
+Si te pide confirmar, acepta la actualización. Luego vuelve a la carpeta del proyecto y ejecuta el instalador. `git pull` solo sirve si `git` ya puede arrancar.
+
+## Archivos
+
+- `isaac_installer.py`: animación de inicio y control del reinicio opcional del modelo.
+- `install.sh`: actualización real de Termux, instalación del motor y descarga del modelo.
+- El modelo no va incluido en GitHub; se descarga directamente en Termux.
